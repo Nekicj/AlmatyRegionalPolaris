@@ -1,20 +1,30 @@
 package org.firstinspires.ftc.teamcode.constants;
 
-//import com.bylazar.configurables.annotations.Configurable;
+import com.acmerobotics.dashboard.config.Config;
 
 import org.firstinspires.ftc.teamcode.robot.utils.Alliance;
 
-//@Configurable
+@Config
 public class RobotConstants {
-    public static double shooterSpeedBorder = 1430;
-    public static double idleVelocity = 600;
-    public static double intakeShootingMultiplier = 0.6;
-    public static double intakePower       = -1.0;
+    public static double shooterSpeedBorder = 1200;
+    public static double idleVelocity = 0;
+    public static double intakeShootingMultiplier = 0.7;
+    public static double intakePower       = -1;
     public static double outtakePower      = 1.0;
-    public static double shootIntakeCoeff  = 0.6;
-    public static double stopperOpenTimeMs = 200;
-    public static double turnCoeff         = 0.75;
-    public static double rumblePower       = 0.3;
+    public static double rollerPower       = -1.0;
+    public static double shootIntakeCoeff  = 1;
+    public static double stopperOpenTimeMs = 100;
+    public static double turnCoeff         = 0.6;
+    public static double activateStickThreshold = 0.2;
+    public static double rumblePower       = 0.2;
+    public static double rumbleReadyPower  = 1.0;
+
+    public static double pinpointRecalibrateMs = 300;
+
+    public static double alignKp          = 0.027;
+    public static double alignMaxTurn     = 0.56;
+    public static double alignDeadbandDeg = 0.4;
+    public static double alignTurnSign    = -1.0;
 
     public enum AprilTagGroup {
         RED_RIGHT (new int[]{30, 31, 32, 33}),
@@ -33,7 +43,13 @@ public class RobotConstants {
             return false;
         }
 
-        public static AprilTagGroup[] own(boolean isRight) {
+        public static AprilTagGroup own(boolean isRight) {
+            return Alliance.get() == Alliance.RED
+                    ? (isRight ? RED_RIGHT : RED_LEFT)
+                    : (isRight ? BLUE_RIGHT : BLUE_LEFT);
+        }
+
+        public static AprilTagGroup[] ownAll() {
             return Alliance.get() == Alliance.RED
                     ? new AprilTagGroup[]{RED_RIGHT, RED_LEFT}
                     : new AprilTagGroup[]{BLUE_RIGHT, BLUE_LEFT};

@@ -99,7 +99,6 @@ class OTOSLinearScalar extends TuningOpMode<Double> {
             localizer.update();
             position = localizer.pose();
 
-
         }
 
         if (position == null || Math.abs(position.x()) <= 1e-9) {
@@ -151,7 +150,6 @@ class OTOSAngularScalar extends TuningOpMode<Double> {
             double currentHeading = position.heading();
             totalHeading += Angle.normalizeSigned(currentHeading - prevHeading);
             prevHeading = currentHeading;
-
 
         }
 

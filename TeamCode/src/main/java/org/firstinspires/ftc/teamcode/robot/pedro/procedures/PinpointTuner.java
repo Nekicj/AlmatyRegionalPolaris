@@ -241,7 +241,6 @@ class PinpointOffsets extends TuningOpMode<List<Double>> {
         localizer.setPose(Pose.zero());
         localizer.update();
 
-
         Thread.sleep(1000);
         waitForStart();
         localizer.setPose(Pose.zero());

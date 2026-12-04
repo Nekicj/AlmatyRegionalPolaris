@@ -54,10 +54,10 @@ dependencies {
 
 //    implementation("com.bylazar.sloth:fullpanels:0.3.2+1.0.13")
 
-    implementation 'com.bylazar.sloth:fullpanels:0.3.2+1.0.13'
-//    implementation 'com.bylazar.configurables:0.3.2+1.0.5'
+//    implementation 'com.bylazar.sloth:fullpanels:0.3.2+1.0.13'
+//    implementation 'com.bylazar.sloth:configurables:0.3.2+1.0.13'
 //    implementation 'com.bylazar.sloth:limelightproxy:0.3.2+1.0.4'
-;
+    implementation 'com.acmerobotics.slothboard:dashboard:0.3.2+0.6.0'
 
     // =========================
     // SolversLib

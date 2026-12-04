@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.robot.utils;
 
-
 public enum Alliance {
     RED, BLUE;
 

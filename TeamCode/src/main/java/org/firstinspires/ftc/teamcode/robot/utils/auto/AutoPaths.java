@@ -7,51 +7,91 @@ import static com.pedropathing.api.Paths.*;
 
 public final class AutoPaths {
 
-    private static final Pose START = FieldPositions.start();
-    private static final Pose SCORE_RIGHT = FieldPositions.score_right();
-    private static final Pose SCORE_LEFT = FieldPositions.score_right();
-    private static final Pose HUMAN = FieldPositions.human();
-    private static final Pose HUMAN_TAKE = FieldPositions.human_take();
-    private static final Pose FLOWER_BOTTOM = FieldPositions.flower_bottom();
-    private static final Pose FLOWER_LEFT = FieldPositions.flower_left();
-    private static final Pose PARK  = FieldPositions.park();
-    private static final Pose SCAN = FieldPositions.scan();
-    private static final Pose LEFT_BOTTOM = FieldPositions.left_bottom();
-
-
     private AutoPaths() {}
 
-    public static Path startToScore() {return line(START, SCORE_RIGHT).linear(START, SCORE_RIGHT);}
+    private static final double MIN_LENGTH = 0.5;
 
-    public static Path scoreToPark(boolean right) {
-        if(right){
-            return line(SCORE_RIGHT, PARK).linear(SCORE_RIGHT, PARK);
-        }else{
-            return line(SCORE_LEFT, PARK).linear(SCORE_LEFT, PARK);}
+    private static boolean tooShort(Pose from, Pose to) {
+        return Math.hypot(to.x() - from.x(), to.y() - from.y()) < MIN_LENGTH;
     }
 
-    public static Path scoreToTakeHuman(){return line(SCORE_RIGHT,HUMAN_TAKE).linear(SCORE_RIGHT,HUMAN_TAKE);}
-
-    public static Path scoreToHuman(){return line(HUMAN_TAKE,HUMAN).linear(HUMAN_TAKE,HUMAN);}
-
-    public static Path humanToScore(){
-        return line(HUMAN,SCORE_RIGHT).linear(HUMAN,SCORE_RIGHT);
+    private static Path go(Pose from, Pose to) {
+        if (tooShort(from, to)) return null;
+        return line(from, to).linear(from, to);
     }
 
-    public static Path humanToScan(){return line(HUMAN,SCAN).linear(HUMAN,SCAN);}
+    private static Path via(Pose from, Pose mid, Pose to, boolean reversed) {
+        double dir = Math.atan2(mid.y() - from.y(), mid.x() - from.x());
+        double h = reversed ? dir + Math.PI : dir;
 
-    public static Path scoreRightToFlowerBottom() { return  line(SCORE_RIGHT,FLOWER_BOTTOM).linear(SCORE_RIGHT,FLOWER_BOTTOM);}
+        boolean first = !tooShort(from, mid);
+        boolean second = !tooShort(mid, to);
 
-    public static Path flowerBottomToScoreLeft(){return path(
-            line(FLOWER_BOTTOM,LEFT_BOTTOM).linear(FLOWER_BOTTOM,LEFT_BOTTOM),
-            line(LEFT_BOTTOM,SCORE_LEFT).linear(LEFT_BOTTOM,SCORE_LEFT));
+        if (!first && !second) return null;
+        if (!first) return line(mid, to).linear(from.heading(), to.heading());
+
+        Path a = line(from, mid).linear(h, h);
+        if (!second) return a;
+        return path(a, line(mid, to).linear(h, to.heading()));
     }
 
-    public static Path scanToScore(boolean right){
-        if(right){
-            return line(SCAN,SCORE_RIGHT).linear(SCAN,SCORE_RIGHT);
-        }else{
-            return line(SCAN,SCORE_LEFT).linear(SCAN,SCORE_LEFT);
-        }
+    public static Path startToScoreRight() {
+        return go(FieldPositions.start(), FieldPositions.score_right());
+    }
+
+    public static Path scoreRightToHumanToTake() {
+        return go(FieldPositions.score_right(), FieldPositions.human_to_take());
+    }
+
+    public static Path humanToTakeToHumanTake() {
+        return go(FieldPositions.human_to_take(), FieldPositions.human_take());
+    }
+
+    public static Path scoreLeftToToFlowerLeft() {
+        return go(FieldPositions.score_left(), FieldPositions.to_flower_left());
+    }
+
+    public static Path toFlowerLeftToFlowerLeft() {
+        return go(FieldPositions.to_flower_left(), FieldPositions.flower_left());
+    }
+
+    public static Path flowerLeftToToFlowerLeft() {
+        return go(FieldPositions.flower_left(), FieldPositions.to_flower_left());
+    }
+
+    public static Path toFlowerLeftToScoreLeft() {
+        return go(FieldPositions.to_flower_left(), FieldPositions.score_left());
+    }
+
+    public static Path toFlowerBottomToFlowerBottom() {
+        return go(FieldPositions.to_flower_bottom(), FieldPositions.flower_bottom());
+    }
+
+    public static Path flowerBottomToToFlowerBottom() {
+        return go(FieldPositions.flower_bottom(), FieldPositions.to_flower_bottom());
+    }
+
+    public static Path toPark(Pose from) {
+        return go(from, FieldPositions.park_pose());
+    }
+
+    public static Path scoreLeftToParkPose() {
+        return go(FieldPositions.score_left(), FieldPositions.park_pose());
+    }
+
+    public static Path humanTakeToHumanDancing() {
+        return go(FieldPositions.human_take(), FieldPositions.human_dancing());
+    }
+
+    public static Path humanDancingToScoreLeft() {
+        return via(FieldPositions.human_dancing(), FieldPositions.human_to_flower_1(), FieldPositions.score_left(), true);
+    }
+
+    public static Path toFlowerBottomToScoreLeft() {
+        return via(FieldPositions.to_flower_bottom(), FieldPositions.human_to_flower_1(), FieldPositions.score_left(), false);
+    }
+
+    public static Path scoreLeftToToFlowerBottom() {
+        return via(FieldPositions.score_left(), FieldPositions.score_left_to_flower_bottom(), FieldPositions.to_flower_bottom(), false);
     }
 }

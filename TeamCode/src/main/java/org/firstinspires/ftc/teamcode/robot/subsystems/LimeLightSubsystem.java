@@ -8,10 +8,10 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.constants.RobotConstants.AprilTagGroup;
 import org.firstinspires.ftc.teamcode.robot.controllers.LimeLightController;
 
-
 public class LimeLightSubsystem extends SubsystemBase {
 
-    public static final int TAG_PIPELINE = 0;
+    public static final int TAG_PIPELINE   = 0;
+    public static final int ALIGN_PIPELINE = 1;
 
     private final LimeLightController controller;
     private final Telemetry telemetry;
@@ -24,7 +24,6 @@ public class LimeLightSubsystem extends SubsystemBase {
     }
 
     public void setPipeline(int index) { controller.setPipeline(index); }
-
 
     public boolean sees(AprilTagGroup group) { return controller.sees(group); }
 
@@ -39,10 +38,16 @@ public class LimeLightSubsystem extends SubsystemBase {
         return controller.detect(candidates);
     }
 
+    public LimeLightController.TagTarget getBestTarget(AprilTagGroup... candidates) {
+        return controller.getBestTarget(candidates);
+    }
+
     @Override
     public void periodic() {
         controller.update();
 
+        LimeLightController.TagTarget t = controller.getBestTarget(AprilTagGroup.ownAll());
+        telemetry.addData("align target", t == null ? "none" : "id=" + t.id + " tx=" + t.tx);
         telemetry.addData("LL connected", controller.isConnected());
         telemetry.addData("visible tags", controller.getVisibleIds());
         telemetry.addData("last scan", lastScanResult);

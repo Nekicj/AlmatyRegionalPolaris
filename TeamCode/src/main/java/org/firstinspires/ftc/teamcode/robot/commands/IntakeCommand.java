@@ -5,7 +5,6 @@ import com.seattlesolvers.solverslib.command.CommandBase;
 import org.firstinspires.ftc.teamcode.robot.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.robot.subsystems.StopperSubsystem;
 
-
 public class IntakeCommand extends CommandBase {
 
     private final IntakeSubsystem intake;
@@ -22,7 +21,11 @@ public class IntakeCommand extends CommandBase {
     @Override
     public void execute() {
         stopper.setOpen(false);
-        intake.setPower(power);
+        if (power > 0) {
+            intake.getController().outtake();
+        } else {
+            intake.getController().intake();
+        }
     }
 
     @Override
@@ -30,4 +33,5 @@ public class IntakeCommand extends CommandBase {
         intake.setPower(0);
         stopper.setOpen(false);
     }
+
 }

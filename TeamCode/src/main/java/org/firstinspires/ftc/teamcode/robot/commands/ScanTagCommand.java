@@ -44,5 +44,4 @@ public class ScanTagCommand extends CommandBase {
                 || timer.milliseconds() >= timeoutMs;
     }
 
-
 }

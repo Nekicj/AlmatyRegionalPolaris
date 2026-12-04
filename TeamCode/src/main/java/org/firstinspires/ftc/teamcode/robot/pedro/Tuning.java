@@ -28,5 +28,9 @@ public class Tuning {
     public static Procedure tests(){
         return new Tests(hardwareMap -> new Mecanum(hardwareMap,Constants.drivetrainConfig),(hardwareMap -> new PinpointLocalizer(hardwareMap,Constants.localizerConfig)),null);
     }
-}
 
+    @Tuner
+    public static Procedure localizationTuner(){
+        return new Tests(hardwareMap -> new Mecanum(hardwareMap,Constants.drivetrainConfig),(hardwareMap -> new PinpointLocalizer(hardwareMap,Constants.localizerConfig)),null);
+    }
+}

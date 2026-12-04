@@ -7,7 +7,6 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
-
 public class HeadingController {
     private GoBildaPinpointDriver pinpoint;
     private double currentHeadingRad = 0;
@@ -21,7 +20,7 @@ public class HeadingController {
 
     public HeadingController(HardwareMap hardwareMap) {
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
-        initializePinpoint(5.508, -0.412);
+        initializePinpoint(5.493352694774238, 6.592127281849779);
     }
 
     private void initializePinpoint(double offsetX, double offsetY) {
@@ -31,7 +30,7 @@ public class HeadingController {
         pinpoint.resetPosAndIMU();
         pinpoint.setOffsets(offsetX, offsetY, DistanceUnit.INCH);
         pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.REVERSED, GoBildaPinpointDriver.EncoderDirection.FORWARD);
+        pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD, GoBildaPinpointDriver.EncoderDirection.FORWARD);
 
         double initialHeading = pinpoint.getHeading(AngleUnit.RADIANS);
         if (Double.isFinite(initialHeading)) {
@@ -89,14 +88,6 @@ public class HeadingController {
     public void setPoseY(double Y) {
         pinpoint.setPosY(Y, DistanceUnit.INCH);
     }
-
-//    public void setPose(Pose newPose) {
-////        pinpoint.setPosition(new Pose2D(DistanceUnit.INCH,newPose.getX(),newPose.getY(),AngleUnit.RADIANS,newPose.getHeading()));
-//        pinpoint.setPosX(newPose.getX(), DistanceUnit.INCH);
-//        pinpoint.setPosY(newPose.getY(), DistanceUnit.INCH);
-//        pinpoint.setHeading(newPose.getHeading(), AngleUnit.RADIANS);
-//
-//    }
 
     public void setHeading(double heading) {
         pinpoint.setHeading(heading, AngleUnit.RADIANS);

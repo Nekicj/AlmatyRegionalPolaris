@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.constants.RobotConstants;
+import org.firstinspires.ftc.teamcode.constants.ShooterConstants;
 import org.firstinspires.ftc.teamcode.robot.subsystems.ShooterSubsystem;
 
 public class SpinNRumbleCommand extends CommandBase {
@@ -20,7 +21,10 @@ public class SpinNRumbleCommand extends CommandBase {
     @Override
     public void execute() {
         shooter.setSpinning(true);
-        gamepad.rumble(RobotConstants.rumblePower, RobotConstants.rumblePower, 200);
+        double power = shooter.isReady(ShooterConstants.teleopRumbleTolerance)
+                ? RobotConstants.rumbleReadyPower
+                : RobotConstants.rumblePower;
+        gamepad.rumble(power, power, 200);
     }
 
     @Override

@@ -12,42 +12,72 @@ import java.util.List;
 
 public class LimeLightController {
 
+    public static class TagTarget {
+        public final int id;
+        public final double tx;
+        public final double ty;
+        public final double ta;
+
+        public TagTarget(int id, double tx, double ty, double ta) {
+            this.id = id; this.tx = tx; this.ty = ty; this.ta = ta;
+        }
+    }
+
     private final Limelight3A limelight;
-    private final List<Integer> visibleIds = new ArrayList<>();
+    private final List<TagTarget> targets = new ArrayList<>();
 
     public LimeLightController(HardwareMap hardwareMap, String limelightName) {
         limelight = hardwareMap.get(Limelight3A.class, limelightName);
-
         limelight.setPollRateHz(100);
         limelight.start();
     }
 
-    public void setPipeline(int index) {
-        limelight.pipelineSwitch(index);
-    }
+    public void setPipeline(int index) { limelight.pipelineSwitch(index); }
 
     public void update() {
-        visibleIds.clear();
+        targets.clear();
 
         LLResult result = limelight.getLatestResult();
         if (result == null || !result.isValid()) return;
 
+        double frameArea = result.getTa();
         for (FiducialResult f : result.getFiducialResults()) {
-            visibleIds.add(f.getFiducialId());
+            targets.add(new TagTarget(
+                    f.getFiducialId(),
+                    f.getTargetXDegrees(),
+                    f.getTargetYDegrees(),
+                    frameArea
+            ));
         }
     }
 
-    public List<Integer> getVisibleIds() { return visibleIds; }
+    public List<TagTarget> getTargets() { return targets; }
 
-    public boolean seesAnything() { return !visibleIds.isEmpty(); }
+    public List<Integer> getVisibleIds() {
+        List<Integer> ids = new ArrayList<>();
+        for (TagTarget t : targets) ids.add(t.id);
+        return ids;
+    }
+
+    public boolean seesAnything() { return !targets.isEmpty(); }
 
     public boolean isConnected() { return limelight.isConnected(); }
 
-    public boolean sees(AprilTagGroup group) {
-        for (int id : visibleIds) {
-            if (group.contains(id)) return true;
+    public TagTarget getBestTarget(AprilTagGroup... candidates) {
+        TagTarget best = null;
+        for (TagTarget t : targets) {
+            boolean mine = false;
+            for (AprilTagGroup g : candidates) {
+                if (g.contains(t.id)) { mine = true; break; }
+            }
+            if (!mine) continue;
+            if (best == null || t.ta > best.ta) best = t;
         }
-        return false;
+        return best;
+    }
+
+    public boolean sees(AprilTagGroup group) {
+        return getBestTarget(group) != null;
     }
 
     public AprilTagGroup detect(AprilTagGroup... candidates) {

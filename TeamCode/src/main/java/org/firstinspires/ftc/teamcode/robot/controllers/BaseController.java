@@ -13,7 +13,6 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
 
-
     public class BaseController {
     CachingDcMotorEx Lfront = null;
     CachingDcMotorEx Rfront = null;
@@ -22,33 +21,16 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
 
         HeadingController headingController = null;
 
-
-
         public void initialize(HardwareMap hardwareMap,boolean useBrakeMode){
             Lfront = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class,"lfd"));
             Rfront = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class,"rfd"));
             Lback = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class,"lbd"));
             Rback = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class,"rbd"));
 
-            Lfront.setDirection(DcMotorSimple.Direction.FORWARD);
-            Rfront.setDirection(DcMotorSimple.Direction.REVERSE);
+            Lfront.setDirection(DcMotorSimple.Direction.REVERSE);
+            Rfront.setDirection(DcMotorSimple.Direction.FORWARD);
             Lback.setDirection(DcMotorSimple.Direction.REVERSE);
             Rback.setDirection(DcMotorSimple.Direction.FORWARD);
-
-    //        Lfront.setRunMode(Motor.RunMode.VelocityControl);
-    //        Rfront.setRunMode(Motor.RunMode.VelocityControl);
-    //        Lback.setRunMode(Motor.RunMode.VelocityControl);
-    //        Rback.setRunMode(Motor.RunMode.VelocityControl);
-    //
-    //        Lfront.setFeedforwardCoefficients(kS,kV,kA);
-    //        Rfront.setFeedforwardCoefficients(kS,kV,kA);
-    //        Lback.setFeedforwardCoefficie nts(LBackkS,LBackkV,LBackkA);
-    //        Rback.setFeedforwardCoefficients(kS,kV,kA);
-    //
-    //        Lfront.setVeloCoefficients(KP, KI, KD);
-    //        Rfront.setVeloCoefficients(KP, KI, KD);
-    //        Lback.setVeloCoefficients(LBackKP, LBackKI, LBackKD);
-    //        Rback.setVeloCoefficients(KP, KI, KD);
 
             if(useBrakeMode){
                 Lfront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -87,8 +69,6 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
 
         }
 
-
-
         public void driveFieldCentric(double strafeSpeed, double forwardSpeed,
                                       double turnSpeed, double gyroAngle,boolean headingLockEnabled) {
 
@@ -99,7 +79,6 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
             double rotatedStrafe = strafeSpeed * Math.cos(-gyroAngle) - forwardSpeed * Math.sin(-gyroAngle);
             double rotatedForward = strafeSpeed * Math.sin(-gyroAngle) + forwardSpeed * Math.cos(-gyroAngle);
 
-            
             double theta = Math.atan2(rotatedForward, rotatedStrafe);
             double magnitude = Math.sqrt(rotatedStrafe * rotatedStrafe + rotatedForward * rotatedForward);
 
@@ -151,14 +130,8 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
             }
         }
         public void resetHeading(){
-//            double X = headingController.getPosX();
-//            double Y = headingController.getPosY();
 
             headingController.resetPinpoint();
-
-//            headingController.setPoseX(X);
-//            headingController.setPoseY(Y);
-
 
         }
 
@@ -183,13 +156,6 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
         public void resetPinpoint(){
             headingController.resetPinpoint();
         }
-//
-//        public double getDistanceTo(Pose comparedPose){
-//            double dx = comparedPose.getX() - headingController.getPosX();
-//            double dy = comparedPose.getY() - headingController.getPosY();
-//
-//            return Math.sqrt(dx * dx + dy * dy);
-//        }
 
         public void resetPinpointNSetPose(double X,double Y){
             double deltaHeading = headingController.getCurrentHeading();
@@ -199,7 +165,6 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
             headingController.setHeading(deltaHeading);
 
         }
-
 
         private void driveWithMotorPowers(double frontLeft, double frontRight,
                                           double backLeft, double backRight) {
