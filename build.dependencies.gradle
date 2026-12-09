@@ -1,0 +1,68 @@
+repositories {
+    mavenCentral()
+    google()
+
+    maven { url 'https://repo.dairy.foundation/releases' }
+    maven { url 'https://repo.dairy.foundation/snapshots' }
+
+    maven { url 'https://mymaven.bylazar.com/releases' }
+    maven { url 'https://maven.pedropathing.com' }
+
+    maven { url 'https://maven.brott.dev' }
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+
+    // =========================
+    // FTC SDK
+    // =========================
+
+    implementation 'org.firstinspires.ftc:Inspection:12.0.0'
+    implementation 'org.firstinspires.ftc:Blocks:12.0.0'
+    implementation 'org.firstinspires.ftc:RobotCore:12.0.0'
+    implementation 'org.firstinspires.ftc:RobotServer:12.0.0'
+    implementation 'org.firstinspires.ftc:OnBotJava:12.0.0'
+    implementation 'org.firstinspires.ftc:Hardware:12.0.0'
+    implementation 'org.firstinspires.ftc:FtcCommon:12.0.0'
+    implementation 'org.firstinspires.ftc:Vision:12.0.0'
+    implementation 'androidx.appcompat:appcompat:1.2.0'
+
+
+    // =========================
+    // Pedro Pathing
+    // =========================
+
+    implementation 'com.pedropathing:revhub:3.0.1'
+    implementation 'com.pedropathing:tuning:1.0.1'
+    implementation 'com.pedropathing.ivy:pedro:1.1.1'
+
+
+    // =========================
+    // Dairy / Sloth
+    // =========================
+
+
+    implementation 'dev.frozenmilk.sinister:Sloth:0.3.2'
+//    implementation("dev.frozenmilk.dairy:Core:2.2.4")
+    implementation 'dev.frozenmilk.dairy:CachingHardware:1.0.0'
+
+
+    // =========================
+    // Panels
+    // =========================
+
+//    implementation("com.bylazar.sloth:fullpanels:0.3.2+1.0.13")
+
+//    implementation 'com.bylazar.sloth:fullpanels:0.3.2+1.0.13'
+//    implementation 'com.bylazar.sloth:configurables:0.3.2+1.0.13'
+//    implementation 'com.bylazar.sloth:limelightproxy:0.3.2+1.0.4'
+    implementation 'com.acmerobotics.slothboard:dashboard:0.3.2+0.6.0'
+
+    // =========================
+    // SolversLib
+    // =========================
+    implementation "org.solverslib:core:0.3.6"
+    implementation "org.solverslib:pedroPathing:0.3.6"
+
+}
